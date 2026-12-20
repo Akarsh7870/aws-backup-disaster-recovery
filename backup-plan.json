@@ -1,0 +1,12 @@
+{
+  "BackupPlan": {
+    "BackupPlanName": "daily-backup-dr-plan",
+    "Rules": [{
+      "RuleName": "DailyBackup30DayRetention",
+      "TargetBackupVaultName": "main-vault",
+      "ScheduleExpression": "cron(0 2 * * ? *)",
+      "Lifecycle": { "DeleteAfterDays": 30 },
+      "CopyActions": [{ "DestinationBackupVaultArn": "arn:aws:backup:eu-west-2:ACCOUNT:backup-vault:dr-vault" }]
+    }]
+  }
+}
